@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ToolSuite VIP — 50+ Premium AI Tools for $29.95/Month</title>
+<meta name="description" content="Get ChatGPT Plus, Canva Pro, HeyGen, Kalodata, Pipiads & 45+ more premium AI tools under one $29.95/month subscription. Join 7,000+ entrepreneurs."/>
+<meta property="og:title" content="ToolSuite — 50+ AI Tools for $29.95/Month"/>
+<meta property="og:description" content="Stop paying $2,000/month for individual AI tools. Get everything for $29.95."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#05050a;
+  --bg2:#080810;
+  --surf:#0e0e1a;
+  --surf2:#12121f;
+  --lime:#c8f135;
+  --lime2:#d4f85a;
+  --lime-dim:rgba(200,241,53,0.12);
+  --lime-glow:rgba(200,241,53,0.25);
+  --white:#f0f0f8;
+  --muted:#6a6a8a;
+  --muted2:#4a4a6a;
+  --border:rgba(200,241,53,0.1);
+  --border2:rgba(255,255,255,0.06);
+  --red:#ff4d6d;
+  --green:#39d98a;
+  --r:16px;
+  --font:'Bricolage Grotesque',sans-serif;
+  --serif:'Instrument Serif',serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:var(--font);font-size:16px;line-height:1.7;
+  overflow-x:hidden;cursor:none;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* CURSOR */
+#cursor{
+  position:fixed;width:10px;height:10px;background:var(--lime);
+  border-radius:50%;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;border:1.5px solid rgba(200,241,53,0.4);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);transition:all .12s ease;
+}
+body:hover #cursor{opacity:1}
+
+/* TICKER */
+.ticker{
+  background:var(--lime);color:#05050a;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+  padding:10px;overflow:hidden;white-space:nowrap;position:relative;
+  position:sticky;top:0;z-index:200;
+}
+.ticker-inner{
+  display:inline-flex;gap:0;animation:tick 28s linear infinite;
+}
+.ticker-item{padding:0 48px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NAV */
+nav{
+  position:fixed;top:40px;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 48px;height:68px;
+  background:rgba(5,5,10,0.7);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border2);
+  transition:background .3s;
+}
+.logo{
+  font-size:18px;font-weight:800;letter-spacing:-0.5px;
+  display:flex;align-items:center;gap:8px;
+}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);display:inline-block;animation:breathe 2s ease infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 var(--lime-glow)}50%{box-shadow:0 0 0 8px transparent}}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-btn{
+  background:var(--lime);color:#05050a;
+  font-size:13px;font-weight:800;padding:11px 24px;border-radius:8px;
+  transition:all .2s;letter-spacing:0.3px;
+}
+.nav-btn:hover{background:var(--lime2);transform:translateY(-1px);box-shadow:0 8px 24px var(--lime-glow)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:160px 24px 100px;text-align:center;position:relative;overflow:hidden;
+}
+#particles-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+}
+.hero-glow{
+  position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,241,53,0.06) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border);background:var(--lime-dim);
+  border-radius:100px;padding:8px 20px;
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);
+  margin-bottom:32px;
+  animation:fadeUp .8s ease both;
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:breathe 1.5s ease infinite}
+.hero h1{
+  font-size:clamp(42px,7vw,92px);font-weight:800;line-height:1.0;
+  letter-spacing:-3px;color:#fff;margin-bottom:12px;
+  animation:fadeUp .8s .1s ease both;
+}
+.hero h1 .serif{font-family:var(--serif);font-style:italic;color:var(--lime);letter-spacing:-2px}
+.hero-sub2{
+  font-size:clamp(16px,2vw,20px);color:var(--muted);line-height:1.6;
+  max-width:580px;margin:0 auto 44px;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .3s ease both}
+.btn-lime{
+  background:var(--lime);color:#05050a;
+  font-size:16px;font-weight:800;padding:18px 40px;border-radius:10px;
+  transition:all .25s;letter-spacing:0.2px;position:relative;overflow:hidden;
+}
+.btn-lime::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,0.3) 50%,transparent 70%);
+  transform:translateX(-100%);transition:transform .4s;
+}
+.btn-lime:hover{transform:translateY(-2px);box-shadow:0 16px 48px var(--lime-glow)}
+.btn-lime:hover::after{transform:translateX(100%)}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  font-size:16px;font-weight:600;padding:18px 40px;border-radius:10px;
+  border:1px solid var(--border2);transition:all .2s;
+}
+.btn-ghost:hover{border-color:rgba(200,241,53,0.3);color:var(--lime)}
+.hero-trust{
+  display:flex;justify-content:center;align-items:center;gap:32px;flex-wrap:wrap;
+  margin-top:64px;padding-top:48px;border-top:1px solid var(--border2);
+  animation:fadeUp .8s .5s ease both;
+}
+.trust-stat .n{font-size:28px;font-weight:800;color:#fff;letter-spacing:-1px}
+.trust-stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+.trust-div{width:1px;height:40px;background:var(--border2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.marquee-wrap{
+  border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);
+  background:var(--surf);padding:20px 0;overflow:hidden;
+}
+.marquee-track{
+  display:flex;gap:0;animation:marquee 24s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  padding:0 32px;font-size:14px;color:var(--muted);font-weight:600;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
+}
+.marquee-item::before{content:'✦';color:var(--lime);font-size:10px}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:110px 24px;position:relative}
+.wrap{max-width:1140px;margin:0 auto}
+.s-label{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--lime);display:block;margin-bottom:16px;
+}
+.s-title{
+  font-size:clamp(30px,4.5vw,54px);font-weight:800;color:#fff;
+  line-height:1.05;letter-spacing:-1.5px;margin-bottom:16px;
+}
+.s-sub{font-size:18px;color:var(--muted);line-height:1.6;max-width:520px}
+
+/* PAIN SECTION */
+.pain{background:var(--bg2)}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px;align-items:start}
+@media(max-width:860px){.pain-grid{grid-template-columns:1fr}}
+.cost-card{
+  background:var(--surf);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;
+}
+.cost-card-header{
+  padding:18px 24px;border-bottom:1px solid var(--border2);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cost-card-header h3{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.cost-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 24px;border-bottom:1px solid rgba(255,255,255,0.03);
+  transition:background .2s;
+}
+.cost-row:hover{background:rgba(255,255,255,0.02)}
+.cost-row:last-child{border-bottom:none}
+.cost-name{font-size:14px;font-weight:500;color:var(--white)}
+.cost-name small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:1px}
+.cost-tag{
+  font-family:var(--mono);font-size:13px;font-weight:700;
+  color:var(--red);background:rgba(255,77,109,0.1);
+  padding:4px 10px;border-radius:6px;
+}
+.cost-total-row{
+  background:rgba(255,77,109,0.05);
+  border-top:1px solid rgba(255,77,109,0.2)!important;
+  padding:20px 24px;
+}
+.cost-total-row .cost-name{font-size:16px;font-weight:800;color:#fff}
+.cost-total-row .cost-tag{font-size:16px;color:var(--red);background:rgba(255,77,109,0.15)}
+.solution-card{
+  background:linear-gradient(145deg,#0b0b18,#0f0f20);
+  border:1px solid rgba(200,241,53,0.2);border-radius:var(--r);
+  padding:36px;display:flex;flex-direction:column;gap:24px;
+  box-shadow:0 0 80px rgba(200,241,53,0.06);
+}
+.sol-vs{
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  letter-spacing:2px;text-transform:uppercase;
+}
+.sol-price{
+  font-size:76px;font-weight:800;color:var(--lime);line-height:1;
+  letter-spacing:-3px;
+}
+.sol-price sup{font-size:28px;vertical-align:top;margin-top:14px}
+.sol-price span{font-size:22px;color:var(--muted);letter-spacing:-1px}
+.sol-desc{font-size:16px;color:var(--muted);line-height:1.6}
+.sol-saving{
+  background:rgba(200,241,53,0.08);border:1px solid rgba(200,241,53,0.2);
+  border-radius:10px;padding:18px 20px;
+}
+.sol-saving p{font-size:13px;color:var(--muted);margin-bottom:4px}
+.sol-saving strong{font-size:22px;font-weight:800;color:var(--lime)}
+.sol-btn{
+  display:block;background:var(--lime);color:#05050a;
+  font-size:16px;font-weight:800;padding:18px;border-radius:10px;
+  text-align:center;transition:all .2s;
+}
+.sol-btn:hover{background:var(--lime2);transform:translateY(-2px);box-shadow:0 12px 40px var(--lime-glow)}
+
+/* WORKS */
+.works-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+@media(max-width:768px){.works-steps{grid-template-columns:1fr}}
+.step-card{
+  background:var(--surf);border:1px solid var(--border2);border-radius:var(--r);
+  padding:32px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s;
+}
+.step-card:hover{border-color:rgba(200,241,53,0.25);transform:translateY(-4px)}
+.step-num{
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;
+  color:var(--lime);margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.step-num::before{content:'';flex:1;max-width:32px;height:1px;background:rgba(200,241,53,0.3)}
+.step-card h3{font-size:20px;font-weight:800;color:#fff;margin-bottom:10px;letter-spacing:-0.5px}
+.step-card p{font-size:15px;color:var(--muted);line-height:1.7}
+.step-bg-num{
+  position:absolute;bottom:-20px;right:16px;
+  font-size:100px;font-weight:800;color:rgba(200,241,53,0.04);
+  font-family:var(--mono);line-height:1;pointer-events:none;
+}
+
+/* TOOLS */
+.tools-sec{background:var(--bg2)}
+.tools-filter{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 28px}
+.filter-btn{
+  background:var(--surf);border:1px solid var(--border2);
+  color:var(--muted);font-size:13px;font-weight:600;
+  padding:8px 20px;border-radius:100px;transition:all .2s;cursor:pointer;
+}
+.filter-btn:hover,.filter-btn.on{
+  background:var(--lime);color:#05050a;border-color:var(--lime);
+}
+.tools-search{
+  background:var(--surf);border:1px solid var(--border2);border-radius:10px;
+  padding:12px 18px;color:var(--white);font-family:var(--font);font-size:14px;
+  outline:none;transition:border-color .2s;width:260px;
+}
+.tools-search:focus{border-color:rgba(200,241,53,0.3)}
+.tools-search::placeholder{color:var(--muted2)}
+.tools-controls{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px}
+.tools-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;
+  margin-top:4px;
+}
+.t-card{
+  background:var(--surf);border:1px solid var(--border2);border-radius:12px;
+  padding:18px 20px;transition:all .2s;cursor:default;
+}
+.t-card:hover{border-color:rgba(200,241,53,0.25);transform:translateY(-2px);background:var(--surf2)}
+.t-card-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px}
+.t-card-cat{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.t-card-save{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(57,217,138,0.1);color:var(--green);
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  padding:4px 10px;border-radius:6px;
+}
+.t-card-save::before{content:'↓'}
+.tools-count{font-size:13px;color:var(--muted);margin-bottom:16px}
+
+/* CALC */
+.calc-box{
+  background:var(--surf);border:1px solid var(--border2);border-radius:var(--r);
+  padding:40px;margin-top:56px;
+}
+.calc-top{margin-bottom:28px}
+.calc-top h3{font-size:24px;font-weight:800;color:#fff;letter-spacing:-0.5px;margin-bottom:6px}
+.calc-top p{font-size:15px;color:var(--muted)}
+.calc-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:32px}
+.calc-check{
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg2);border:1px solid var(--border2);border-radius:10px;
+  padding:13px 16px;cursor:pointer;transition:all .2s;
+  user-select:none;
+}
+.calc-check:has(input:checked){border-color:rgba(200,241,53,0.35);background:rgba(200,241,53,0.05)}
+.calc-check input{width:15px;height:15px;accent-color:var(--lime);cursor:pointer;flex-shrink:0}
+.check-name{font-size:14px;font-weight:500;color:var(--white)}
+.check-price{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.calc-bar{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;
+  align-items:center;gap:16px;
+  background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:24px 28px;
+}
+
+.calc-num-val{font-size:30px;font-weight:800;letter-spacing:-1px}
+.calc-num-label{font-size:12px;color:var(--muted);margin-top:3px}
+.calc-arrow{color:var(--muted);font-size:20px;text-align:center}
+.red{color:var(--red)}
+.lime{color:var(--lime)}
+.green-c{color:var(--green)}
+
+/* TESTIMONIALS */
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;
+}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr}}
+.testi-card{
+  background:var(--surf);border:1px solid var(--border2);border-radius:var(--r);
+  padding:28px;position:relative;
+}
+.testi-card.featured{
+  border-color:rgba(200,241,53,0.2);
+  background:linear-gradient(145deg,#0c0c1a,#0f0f1e);
+}
+.testi-stars{color:var(--lime);font-size:13px;letter-spacing:3px;margin-bottom:14px}
+.testi-text{font-size:15px;color:#aaa;line-height:1.75;font-style:italic;margin-bottom:20px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#05050a;
+  background:linear-gradient(135deg,var(--lime),#8fbb00);
+}
+.testi-name{font-size:14px;font-weight:700;color:#fff}
+.testi-role{font-size:12px;color:var(--muted)}
+.testi-badge{
+  position:absolute;top:20px;right:20px;
+  background:var(--lime-dim);border:1px solid rgba(200,241,53,0.2);
+  color:var(--lime);font-family:var(--mono);font-size:10px;font-weight:700;
+  padding:4px 10px;border-radius:6px;letter-spacing:1px;
+}
+
+/* PRICING */
+.pricing-sec{background:var(--bg2)}
+.pricing-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+  max-width:760px;margin:56px auto 0;
+}
+@media(max-width:640px){.pricing-grid{grid-template-columns:1fr}}
+.p-card{
+  background:var(--surf);border:1px solid var(--border2);
+  border-radius:var(--r);padding:36px;position:relative;
+  transition:transform .3s;
+}
+.p-card:hover{transform:translateY(-4px)}
+.p-card.best{
+  background:linear-gradient(145deg,#0c0c1a,#0f0f1e);
+  border-color:rgba(200,241,53,0.3);
+  box-shadow:0 0 80px rgba(200,241,53,0.08);
+}
+.p-best-tag{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--lime);color:#05050a;
+  font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:2px;
+  padding:5px 18px;border-radius:100px;white-space:nowrap;text-transform:uppercase;
+}
+.p-plan{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.p-amount{font-size:52px;font-weight:800;color:#fff;letter-spacing:-2px;line-height:1}
+.p-period{font-size:14px;color:var(--muted);margin-top:4px;margin-bottom:20px}
+.p-original{font-size:12px;color:rgba(255,77,109,0.6);text-decoration:line-through;margin-bottom:6px}
+.p-divider{height:1px;background:var(--border2);margin:20px 0}
+.p-features{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.p-feat{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#aaa}
+.p-feat::before{content:'✓';color:var(--green);font-weight:700;font-size:13px;flex-shrink:0;margin-top:2px}
+.p-card.best .p-feat{color:#c8c8e0}
+.p-btn{
+  display:block;width:100%;font-weight:800;font-size:15px;
+  padding:16px;border-radius:10px;text-align:center;
+  font-family:var(--font);transition:all .2s;cursor:pointer;
+}
+.p-btn-outline{background:transparent;color:#fff;border:1px solid var(--border2)}
+.p-btn-outline:hover{border-color:rgba(200,241,53,0.3);color:var(--lime)}
+.p-btn-lime{background:var(--lime);color:#05050a;border:none}
+.p-btn-lime:hover{background:var(--lime2);transform:translateY(-1px);box-shadow:0 10px 32px var(--lime-glow)}
+
+/* FAQ */
+.faq-wrap{max-width:720px;margin:56px auto 0;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--surf);border:1px solid var(--border2);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:22px 24px;background:none;border:none;text-align:left;cursor:pointer;
+  transition:background .2s;
+}
+.faq-q:hover{background:rgba(255,255,255,0.02)}
+.faq-q-text{font-size:15px;font-weight:600;color:#fff}
+.faq-ico{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:var(--lime-dim);border:1px solid rgba(200,241,53,0.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--lime);font-size:16px;transition:transform .3s;
+}
+.faq-item.open .faq-ico{transform:rotate(45deg)}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-body-inner{padding:0 24px 22px;font-size:15px;color:var(--muted);line-height:1.75}
+.faq-item.open .faq-body{max-height:300px}
+
+/* FINAL CTA */
+.final{
+  padding:140px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.final-glow{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,241,53,0.07) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.final h2{
+  font-size:clamp(32px,5vw,68px);font-weight:800;color:#fff;
+  letter-spacing:-2px;line-height:1.05;margin-bottom:20px;
+}
+.final h2 .serif{font-family:var(--serif);font-style:italic;color:var(--lime)}
+.final p{font-size:18px;color:var(--muted);max-width:480px;margin:0 auto 44px}
+.final-trust{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-top:44px;
+}
+.ft-item{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;color:var(--muted);
+  background:var(--surf);border:1px solid var(--border2);
+  padding:8px 16px;border-radius:100px;
+}
+.ft-item::before{content:'✓';color:var(--green);font-weight:700}
+
+/* STICKY CTA BAR */
+#sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:150;
+  background:rgba(5,5,10,0.95);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border2);
+  padding:14px 32px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  transform:translateY(100%);transition:transform .4s ease;
+}
+#sticky-bar.show{transform:translateY(0)}
+.sticky-msg{font-size:14px;color:var(--muted)}
+.sticky-msg strong{color:#fff}
+.sticky-btn{
+  background:var(--lime);color:#05050a;
+  font-size:13px;font-weight:800;padding:11px 28px;border-radius:8px;
+  transition:all .2s;white-space:nowrap;
+}
+.sticky-btn:hover{background:var(--lime2);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{
+  background:var(--surf);border-top:1px solid var(--border2);
+  padding:36px 24px;text-align:center;
+}
+footer p{font-size:13px;color:var(--muted);line-height:1.8}
+footer a{color:var(--lime)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:768px){.reveal{opacity:1;transform:none}}
+
+/* MOBILE */
+@media(max-width:768px){
+  body{cursor:auto}
+  #cursor,#cursor-ring{display:none}
+  nav{padding:0 20px;top:38px}
+  .nav-links{display:none}
+  section{padding:70px 16px}
+  #sticky-bar{padding:12px 16px;flex-direction:column;text-align:center}
+
+  /* Hero */
+  .hero h1{letter-spacing:-2px}
+  .hero-trust{gap:16px}
+  .trust-div{display:none}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .btn-lime,.btn-ghost{width:100%;text-align:center;padding:16px 24px;box-sizing:border-box}
+
+  /* How it works */
+  .works-steps{grid-template-columns:1fr}
+
+  /* Pain section */
+  .pain-grid{grid-template-columns:1fr}
+  .sol-price{font-size:54px}
+  .solution-card{padding:24px}
+
+  /* Tools section */
+  .tools-controls{flex-direction:column;align-items:stretch;gap:12px}
+  .tools-filter{gap:6px;margin-bottom:0}
+  .filter-btn{font-size:12px;padding:7px 14px}
+  .tools-search{width:100%;box-sizing:border-box}
+  .tools-grid{grid-template-columns:repeat(2,1fr);gap:8px;min-height:unset}
+  .t-card{padding:14px}
+  .tools-count{font-size:12px}
+
+  /* Calculator */
+  .calc-box{padding:22px 16px}
+  .calc-checks{grid-template-columns:1fr 1fr;gap:8px;min-height:unset}
+  .calc-check{padding:10px;gap:8px}
+  .check-name{font-size:12px}
+  .check-price{font-size:11px}
+  .calc-bar{grid-template-columns:1fr;text-align:center;gap:16px;padding:20px}
+  .calc-arrow{display:none}
+  .calc-num-val{font-size:26px}
+
+  /* Testimonials */
+  .testi-grid{grid-template-columns:1fr}
+
+  /* Pricing */
+  .pricing-grid{grid-template-columns:1fr;max-width:100%}
+  .p-card.best{margin-top:24px}
+}
+
+@media(max-width:480px){
+  .calc-checks{grid-template-columns:1fr!important}
+  .tools-grid{grid-template-columns:1fr 1fr!important}
+  .hero h1{font-size:34px!important;letter-spacing:-1px!important}
+  .s-title{font-size:26px!important}
+  .sol-price{font-size:44px!important}
+  .filter-btn{font-size:11px!important;padding:6px 11px!important}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker-inner"></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="logo"><span class="logo-dot"></span>ToolSuite</div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#tools">Tools</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener" class="nav-btn">Get VIP Access →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-pill"><span class="live-dot"></span>7,000+ Active Members · 4.8★ on Whop</div>
+    <h1>50+ Premium AI Tools.<br><span class="serif">One subscription.</span></h1>
+    <p class="hero-sub2">Cancel ChatGPT Plus, Canva Pro, HeyGen, Kalodata, Pipiads and 45 more. Everything you need to build a business — for $29.95/month.</p>
+    <div class="hero-ctas">
+      <a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener" class="btn-lime">🚀 Get Instant VIP Access</a>
+      <a href="#tools" class="btn-ghost">See All 50+ Tools ↓</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-stat"><div class="n" data-count="7000">7,000+</div><div class="l">Active Members</div></div>
+      <div class="trust-div"></div>
+      <div class="trust-stat"><div class="n" data-count="50">50+</div><div class="l">Premium Tools</div></div>
+      <div class="trust-div"></div>
+      <div class="trust-stat"><div class="n">4.8 ★</div><div class="l">Whop Rating</div></div>
+      <div class="trust-div"></div>
+      <div class="trust-stat"><div class="n">$5,237</div><div class="l">Monthly Value</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mtrack"></div>
+</div>
+
+<!-- PAIN / SOLUTION -->
+<section class="pain" id="problem">
+  <div class="wrap reveal">
+    <span class="s-label">// The Problem</span>
+    <h2 class="s-title">You're burning money<br>on separate subscriptions</h2>
+    <p class="s-sub">Here's what the average creator or ecom seller spends every single month — before ToolSuite.</p>
+    <div class="pain-grid">
+      <div class="cost-card">
+        <div class="cost-card-header"><h3>Current Monthly Spend</h3><span style="font-size:12px;color:var(--muted)">Retail prices</span></div>
+        <div class="cost-row"><div class="cost-name">Kalodata<small>TikTok Shop Analytics</small></div><div class="cost-tag">$99</div></div>
+        <div class="cost-row"><div class="cost-name">Pipiads<small>TikTok Ad Spy</small></div><div class="cost-tag">$260</div></div>
+        <div class="cost-row"><div class="cost-name">HeyGen<small>AI Video Avatars</small></div><div class="cost-tag">$178</div></div>
+        <div class="cost-row"><div class="cost-name">Captions.ai<small>AI Video Creator</small></div><div class="cost-tag">$799</div></div>
+        <div class="cost-row"><div class="cost-name">Adspy<small>Facebook Ad Spy</small></div><div class="cost-tag">$149</div></div>
+        <div class="cost-row"><div class="cost-name">Freepik AI Suite<small>AI Image Generation</small></div><div class="cost-tag">$249</div></div>
+        <div class="cost-row"><div class="cost-name">ChatGPT Plus + Canva + Others</div><div class="cost-tag">$503</div></div>
+        <div class="cost-row cost-total-row"><div class="cost-name">Total Retail Cost</div><div class="cost-tag">$2,237+/mo</div></div>
+      </div>
+      <div class="solution-card">
+        <div>
+          <div class="sol-vs">With ToolSuite VIP, you pay</div>
+          <div class="sol-price"><sup>$</sup>29<span>.95/mo</span></div>
+        </div>
+        <p class="sol-desc">All 50+ tools. One flat fee. Cancel anytime. Access everything through a private secure browser — setup takes 2 minutes.</p>
+        <div class="sol-saving">
+          <p>You save every month:</p>
+          <strong>$2,207+ / month</strong>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#aaa"><span style="color:var(--green)">✓</span> 50+ premium tools included</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#aaa"><span style="color:var(--green)">✓</span> New tools added monthly</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#aaa"><span style="color:var(--green)">✓</span> 24/7 live support</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#aaa"><span style="color:var(--green)">✓</span> Instant access after payment</div>
+        </div>
+        <a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener" class="sol-btn">Get VIP Access for $29.95 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap reveal">
+    <span class="s-label">// How It Works</span>
+    <h2 class="s-title">From signup to full access<br>in under 2 minutes</h2>
+    <p class="s-sub">No complicated setup. No IT team. No waiting. Here's the exact process.</p>
+    <div class="works-steps">
+      <div class="step-card">
+        <div class="step-num">STEP 01</div>
+        <h3>Subscribe on Whop</h3>
+        <p>Choose monthly at $29.95 or save big with the lifetime plan at $349.95. Payment is processed securely through Whop — one of the world's most trusted digital marketplaces.</p>
+        <div class="step-bg-num">1</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">STEP 02</div>
+        <h3>Access Private Browser</h3>
+        <p>Install the lightweight private browser (takes 60 seconds). It auto-logs you into any tool from the library — no passwords, no CAPTCHAs, zero friction. Some tools give you direct login credentials too.</p>
+        <div class="step-bg-num">2</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">STEP 03</div>
+        <h3>Use All 50+ Tools Freely</h3>
+        <p>Pick any tool, start working immediately. Research products with Kalodata, design with Canva Pro, create videos with HeyGen — all from one subscription. 24/7 support if you ever need help.</p>
+        <div class="step-bg-num">3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-sec" id="tools">
+  <div class="wrap reveal">
+    <span class="s-label">// Full Tool Library</span>
+    <h2 class="s-title">Every tool your business needs</h2>
+    <div class="tools-controls">
+      <div class="tools-filter" id="toolsFilter">
+        <button class="filter-btn on" data-cat="all">All Tools</button>
+        <button class="filter-btn" data-cat="ai">AI & Writing</button>
+        <button class="filter-btn" data-cat="ecom">Ecom & Ad Spy</button>
+        <button class="filter-btn" data-cat="design">Design</button>
+        <button class="filter-btn" data-cat="video">Video & Audio</button>
+        <button class="filter-btn" data-cat="marketing">Marketing</button>
+      </div>
+      <input class="tools-search" id="toolsSearch" placeholder="🔍  Search tools..." type="text"/>
+    </div>
+    <div class="tools-count" id="toolsCount"></div>
+    <div class="tools-grid" id="toolsGrid"></div>
+
+    <!-- CALCULATOR -->
+    <div class="calc-box">
+      <div class="calc-top">
+        <h3>💰 Your Savings Calculator</h3>
+        <p>Check the tools you currently pay for (or wish you had) and see exactly how much ToolSuite saves you.</p>
+      </div>
+      <div class="calc-checks" id="calcChecks"></div>
+      <div class="calc-bar">
+        <div>
+          <div class="calc-num-val red" id="cNow">$0</div>
+          <div class="calc-num-label">Your current cost/month</div>
+        </div>
+        <div class="calc-arrow">→</div>
+        <div>
+          <div class="calc-num-val lime">$29.95</div>
+          <div class="calc-num-label">With ToolSuite VIP</div>
+        </div>
+        <div class="calc-arrow">=</div>
+        <div>
+          <div class="calc-num-val green-c" id="cSave">$0 saved</div>
+          <div class="calc-num-label">Monthly savings</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener" class="btn-lime" style="display:inline-block">Start Saving Today →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap reveal">
+    <span class="s-label">// Social Proof</span>
+    <h2 class="s-title">What 7,000+ members are saying</h2>
+    <p class="s-sub">Real entrepreneurs. Real savings. No incentivized reviews.</p>
+    <div class="testi-grid">
+      <div class="testi-card featured">
+        <div class="testi-badge">TOP REVIEW</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Best $30 I spend monthly. I run TikTok Shop ads and use Kalodata + Pipiads daily through it. Those two alone cost $359/month separately. This literally pays for itself 12x over every single month."</p>
+        <div class="testi-author">
+          <div class="testi-av">S</div>
+          <div><div class="testi-name">Sofia R.</div><div class="testi-role">TikTok Shop Seller · 6 months member</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Been on it 6 months. Cancelled Canva Pro, HeyGen and Leonardo AI the same week I joined. Saving $253/month. Tools work perfectly and support replied to me in 15 minutes."</p>
+        <div class="testi-author">
+          <div class="testi-av">M</div>
+          <div><div class="testi-name">Marcus T.</div><div class="testi-role">Content Creator & Faceless YT</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As a freelancer I was spending $700/month on tools. Now I spend $30. My profit margins literally doubled overnight. I recommend this to every single creator I work with."</p>
+        <div class="testi-author">
+          <div class="testi-av">A</div>
+          <div><div class="testi-name">Aisha M.</div><div class="testi-role">Freelance Designer & Agency Owner</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Legit service. 4.8 stars on Whop for a reason. I use ChatGPT Plus, Pipiads and Canva Pro through it every day. The private browser is a minor thing — 100% worth it."</p>
+        <div class="testi-author">
+          <div class="testi-av">J</div>
+          <div><div class="testi-name">James K.</div><div class="testi-role">Dropshipper · r/dropshipping</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Got HeyGen through ToolSuite. $178/month for HeyGen alone — bundled with 50 other tools for $30 is just insane value. My YouTube automation workflow costs me almost nothing now."</p>
+        <div class="testi-author">
+          <div class="testi-av">D</div>
+          <div><div class="testi-name">David P.</div><div class="testi-role">YouTuber & AI Content Creator</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I manage 8 client accounts at my agency. Tools like Foreplay, CreativeOS and Adspy through ToolSuite would have cost me $4,000+/month individually. This has completely changed my margins."</p>
+        <div class="testi-author">
+          <div class="testi-av">L</div>
+          <div><div class="testi-name">Laura V.</div><div class="testi-role">Marketing Agency Owner</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-sec" id="pricing">
+  <div class="wrap reveal">
+    <span class="s-label">// Pricing</span>
+    <h2 class="s-title">Simple, transparent pricing</h2>
+    <p class="s-sub">No hidden fees. No upsells. No contracts. Just full access.</p>
+    <div class="pricing-grid">
+      <div class="p-card">
+        <div class="p-plan">VIP Monthly</div>
+        <div class="p-amount">$29<span style="font-size:26px">.95</span></div>
+        <div class="p-period">per month · cancel anytime</div>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li class="p-feat">Full access to all 50+ premium tools</li>
+          <li class="p-feat">Private browser system included</li>
+          <li class="p-feat">New tools added every month</li>
+          <li class="p-feat">24/7 live support</li>
+          <li class="p-feat">Instant access after payment</li>
+        </ul>
+        <a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener" class="p-btn p-btn-outline">Get Monthly Access</a>
+      </div>
+      <div class="p-card best">
+        <div class="p-best-tag">⚡ BEST VALUE</div>
+        <div class="p-plan">VIP Lifetime</div>
+        <div class="p-amount">$349<span style="font-size:26px">.95</span></div>
+        <div class="p-period">one-time · no more payments</div>
+        <div class="p-original">vs $359.40/year monthly</div>
+        <div class="p-divider"></div>
+        <ul class="p-features">
+          <li class="p-feat">Everything in Monthly</li>
+          <li class="p-feat">Pay once — access forever</li>
+          <li class="p-feat">All future tools automatically included</li>
+          <li class="p-feat">Priority support queue</li>
+          <li class="p-feat">Breaks even in under 12 months</li>
+        </ul>
+        <a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener" class="p-btn p-btn-lime">Get Lifetime Access ✦</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap reveal">
+    <span class="s-label">// FAQ</span>
+    <h2 class="s-title" style="text-align:center">Frequently asked questions</h2>
+    <div class="faq-wrap" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q"><span class="faq-q-text">Is ToolSuite a legitimate service? How does it actually work?</span><div class="faq-ico">+</div></button>
+        <div class="faq-body"><div class="faq-body-inner">Yes — ToolSuite is a fully legitimate group-buy subscription hosted on Whop, one of the world's most trusted digital marketplaces. The team purchases enterprise accounts for 50+ software tools and provides members access through a secure private browser. With 7,000+ active members and a 4.8★ rating from 700+ verified reviews, it has one of the strongest track records in this niche.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="faq-q-text">What is the private browser and is it safe to install?</span><div class="faq-ico">+</div></button>
+        <div class="faq-body"><div class="faq-body-inner">The private browser is a custom Chromium-based environment that auto-authenticates you into shared tool accounts without exposing any passwords. It's completely safe, takes about 60 seconds to install, and is the mechanism that makes the group-buy system work seamlessly. Several tools also provide direct login credentials for use in any browser.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="faq-q-text">Are there usage limits on tools?</span><div class="faq-ico">+</div></button>
+        <div class="faq-body"><div class="faq-body-inner">Most tools are effectively unlimited for the typical entrepreneur or creator. Extremely heavy professional usage may occasionally encounter rate limits on certain tools during peak hours. The 24/7 support team resolves any issues usually within minutes. For 95%+ of users, limits are never a concern.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="faq-q-text">Can I cancel anytime?</span><div class="faq-ico">+</div></button>
+        <div class="faq-body"><div class="faq-body-inner">Yes. Monthly plans cancel in 30 seconds through your Whop dashboard — no calls, no penalty, no questions asked. Lifetime plans are a one-time purchase so no action needed after that.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="faq-q-text">How often are new tools added?</span><div class="faq-ico">+</div></button>
+        <div class="faq-body"><div class="faq-body-inner">New tools are added multiple times per month. The ToolSuite team actively collects member feedback to prioritize additions, so the library grows based on what users actually need. All new tools are automatically included in existing memberships at no extra cost.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span class="faq-q-text">Is the lifetime plan really worth it?</span><div class="faq-ico">+</div></button>
+        <div class="faq-body"><div class="faq-body-inner">At $349.95 vs $29.95/month, you break even in under 12 months — after that it costs you nothing forever. If you're planning to use ToolSuite for more than a year (and most members do), the lifetime plan is mathematically the better deal. It also includes all future tool additions automatically.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="final-glow"></div>
+  <div style="position:relative;z-index:1" class="reveal">
+    <span class="s-label" style="display:block;text-align:center;margin-bottom:20px">// Join the movement</span>
+    <h2>Your competitors already<br>have <span class="serif">all these tools.</span></h2>
+    <p>$29.95/month for 50+ premium tools. Less than a dinner out. More impactful than anything else you'll spend money on this month.</p>
+    <a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener" class="btn-lime" style="display:inline-block;font-size:18px;padding:20px 52px">
+      🚀 Get VIP Access — $29.95/Month
+    </a>
+    <div class="final-trust">
+      <div class="ft-item">Instant Access</div>
+      <div class="ft-item">Cancel Anytime</div>
+      <div class="ft-item">24/7 Live Support</div>
+      <div class="ft-item">4.8★ on Whop</div>
+      <div class="ft-item">7,000+ Members</div>
+      <div class="ft-item">50+ Tools</div>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY BAR -->
+<div id="sticky-bar">
+  <div class="sticky-msg"><strong>ToolSuite VIP</strong> — 50+ premium AI tools for just $29.95/month</div>
+  <a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener" class="sticky-btn">Get Instant Access →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px"><strong style="color:#fff">ToolSuite VIP</strong> — The Ultimate AI Tool Bundle for Entrepreneurs</p>
+  <p>This website contains affiliate links. We may earn a commission when you purchase through our link, at no additional cost to you.</p>
+  <p style="margin-top:10px"><a href="https://whop.com/toolsuite/buy-vip/?a=chayoub212" target="_blank" rel="noopener">Get VIP Access</a> &nbsp;·&nbsp; Powered by CH Online AI</p>
+</footer>
+
+<script>
+const LINK="https://whop.com/toolsuite/buy-vip/?a=chayoub212";
+
+/* ── CURSOR ── */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.filter-btn,.calc-check').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px'});
+});
+
+/* ── TICKER ── */
+const tItems=["ChatGPT Plus","Canva Pro","HeyGen","Kalodata","Pipiads","Leonardo AI","Captions.ai","CapCut Pro","Adspy","Figma","Photoroom","QuillBot","VidIQ","Foreplay","CreativeOS","Mokker AI","Trint","Perplexity Max"];
+const tStr=tItems.map(t=>`<span class="ticker-item">${t}</span>`).join('');
+document.getElementById('ticker-inner').innerHTML=tStr+tStr;
+
+/* ── MARQUEE ── */
+const mItems=["50+ Premium Tools","$29.95/Month","4.8★ on Whop","7,000+ Members","Instant Access","Cancel Anytime","24/7 Support","New Tools Monthly","$5,237 Monthly Value","Group Buy Service"];
+const mt=document.getElementById('mtrack');
+mt.innerHTML=[...mItems,...mItems].map(i=>`<div class="marquee-item">${i}</div>`).join('');
+
+/* ── TOOLS DATA ── */
+const TOOLS=[
+  {n:'ChatGPT Plus',c:'ai',s:'$20/mo'},{n:'Perplexity Max',c:'ai',s:'$200/mo'},
+  {n:'QuillBot',c:'ai',s:'$19.95/mo'},{n:'StealthWriter AI',c:'ai',s:'$50/mo'},
+  {n:'HeavyGrok',c:'ai',s:'$30/mo'},{n:'Brain.fm',c:'ai',s:'$9.99/mo'},
+  {n:'Kalodata',c:'ecom',s:'$99/mo'},{n:'Pipiads',c:'ecom',s:'$260/mo'},
+  {n:'Adspy',c:'ecom',s:'$149/mo'},{n:'PPSpy',c:'ecom',s:'$299/mo'},
+  {n:'Shophunter',c:'ecom',s:'$60/mo'},{n:'Peeksta',c:'ecom',s:'$49/mo'},
+  {n:'NicheScraper',c:'ecom',s:'$13/mo'},{n:'Signails',c:'ecom',s:'$350/mo'},
+  {n:'Adscalp',c:'ecom',s:'$79/mo'},
+  {n:'Canva Pro',c:'design',s:'$15/mo'},{n:'Figma',c:'design',s:'$16/mo'},
+  {n:'Freepik AI Suite',c:'design',s:'$249/mo'},{n:'Leonardo AI',c:'design',s:'$60/mo'},
+  {n:'Ideogram AI',c:'design',s:'$60/mo'},{n:'Photoroom',c:'design',s:'$20/mo'},
+  {n:'Mediamodifier',c:'design',s:'$99/mo'},{n:'Picsart',c:'design',s:'$10/mo'},
+  {n:'DesignBeast',c:'design',s:'$69/mo'},{n:'Pacdora',c:'design',s:'$29/mo'},
+  {n:'PicLumen',c:'design',s:'$10/mo'},
+  {n:'HeyGen',c:'video',s:'$178/mo'},{n:'Captions.ai',c:'video',s:'$799/mo'},
+  {n:'Hailuo AI',c:'video',s:'$99/mo'},{n:'CapCut Pro',c:'video',s:'$15/mo'},
+  {n:'Trint',c:'video',s:'$89/mo'},{n:'Jitter',c:'video',s:'$19/mo'},
+  {n:'VidIQ',c:'video',s:'$19/mo'},
+  {n:'Foreplay',c:'marketing',s:'$99/mo'},{n:'CreativeOS',c:'marketing',s:'$99/mo'},
+  {n:'Viralytic',c:'marketing',s:'$99/mo'},{n:'GetHookd',c:'marketing',s:'$97/mo'},
+  {n:'Adworld Prime',c:'marketing',s:'$59/mo'},{n:'Adsparo',c:'marketing',s:'$70/mo'},
+  {n:'Mokker AI',c:'marketing',s:'$45/mo'},{n:'Udemy',c:'marketing',s:'$35/mo'},
+  {n:'Unsplash Premium',c:'marketing',s:'$13/mo'},{n:'Futurelib',c:'marketing',s:'$99/mo'},
+  {n:'Denote',c:'marketing',s:'$99.99/mo'},
+];
+const CAT_LABELS={ai:'AI & Writing',ecom:'Ecom & Spy',design:'Design',video:'Video',marketing:'Marketing'};
+let activeCat='all',searchQ='';
+function renderTools(){
+  const g=document.getElementById('toolsGrid');
+  const filtered=TOOLS.filter(t=>{
+    const catOk=activeCat==='all'||t.c===activeCat;
+    const srchOk=!searchQ||t.n.toLowerCase().includes(searchQ);
+    return catOk&&srchOk;
+  });
+  document.getElementById('toolsCount').textContent=`Showing ${filtered.length} tools`;
+  g.innerHTML=filtered.map(t=>`
+    <div class="t-card">
+      <div class="t-card-name">${t.n}</div>
+      <div class="t-card-cat">${CAT_LABELS[t.c]}</div>
+      <div class="t-card-save">${t.s}</div>
+    </div>`).join('');
+}
+renderTools();
+document.getElementById('toolsFilter').querySelectorAll('.filter-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');activeCat=b.dataset.cat;renderTools();
+  });
+});
+document.getElementById('toolsSearch').addEventListener('input',e=>{searchQ=e.target.value.toLowerCase().trim();renderTools()});
+
+/* ── CALC ── */
+const CALC_TOOLS=[
+  {n:'ChatGPT Plus',p:20},{n:'Canva Pro',p:15},{n:'HeyGen',p:178},
+  {n:'Kalodata',p:99},{n:'Pipiads',p:260},{n:'Adspy',p:149},
+  {n:'Leonardo AI',p:60},{n:'Captions.ai',p:799},{n:'Figma',p:16},
+  {n:'Photoroom',p:20},{n:'VidIQ',p:19},{n:'QuillBot',p:19},
+  {n:'Freepik AI Suite',p:249},{n:'CapCut Pro',p:15},{n:'Trint',p:89},
+];
+const cc=document.getElementById('calcChecks');
+CALC_TOOLS.forEach(t=>{
+  const d=document.createElement('label');
+  d.className='calc-check';
+  d.innerHTML=`<input type="checkbox" data-price="${t.p}"><div><div class="check-name">${t.n}</div><div class="check-price">$${t.p}/mo retail</div></div>`;
+  cc.appendChild(d);
+});
+function updateCalc(){
+  const total=[...document.querySelectorAll('#calcChecks input:checked')].reduce((s,i)=>s+Number(i.dataset.price),0);
+  const saving=Math.max(0,total-29.95);
+  document.getElementById('cNow').textContent='$'+total.toFixed(2);
+  document.getElementById('cSave').textContent='$'+saving.toFixed(2)+' saved';
+}
+document.getElementById('calcChecks').addEventListener('change',updateCalc);
+
+/* ── FAQ ── */
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.closest('.faq-item');
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ── STICKY BAR ── */
+const bar=document.getElementById('sticky-bar');
+window.addEventListener('scroll',()=>{bar.classList.toggle('show',window.scrollY>600)});
+
+/* ── PARTICLES ── */
+const canvas=document.getElementById('particles-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight}
+resize();window.addEventListener('resize',()=>{resize();initPts()});
+function Pt(){
+  return{
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*0.4,vy:(Math.random()-.5)*0.4,
+    r:Math.random()*1.5+0.5,
+    a:Math.random()
+  }
+}
+function initPts(){pts=Array.from({length:90},Pt)}
+initPts();
+function drawPts(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(200,241,53,${p.a*0.5})`;ctx.fill();
+  });
+  pts.forEach((a,i)=>{
+    for(let j=i+1;j<pts.length;j++){
+      const b=pts[j];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(200,241,53,${(1-d/120)*0.08})`;
+        ctx.lineWidth=0.5;ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(drawPts);
+}
+drawPts();
+</script>
+</body>
+</html>
